@@ -388,8 +388,8 @@
     app: { ticker: { add: (fn) => tickers.add(fn), remove: (fn) => tickers.delete(fn) } },
     // Слои: как в v13–v14, их включает обработчик группы панели (layer.activate()), а не поле layer.
     // И как там же: включённый слой переключает панель на «свою» группу (InteractionLayer#activate).
-    tokens: { active: true, activate() { canvas.regions.active = false; canvas.tokens.active = true; window.__harness?.toLayerGroup?.("tokens"); }, get controlled() { return scene._tokens.filter((tk) => controlled.has(tk.id)).map((document) => ({ document })); } },
-    regions: { active: false, activate() { canvas.tokens.active = false; canvas.regions.active = true; window.__harness?.toLayerGroup?.("regions"); }, setAllRenderFlags() {}, releaseAll() {} },
+    tokens: { active: true, activate() { const was = canvas.tokens.active; canvas.regions.active = false; canvas.tokens.active = true; window.__harness?.toLayerGroup?.("tokens"); if (!was) Hooks.callAll("activateCanvasLayer", canvas.tokens); }, get controlled() { return scene._tokens.filter((tk) => controlled.has(tk.id)).map((document) => ({ document })); } },
+    regions: { active: false, activate() { const was = canvas.regions.active; canvas.tokens.active = false; canvas.regions.active = true; window.__harness?.toLayerGroup?.("regions"); if (!was) Hooks.callAll("activateCanvasLayer", canvas.regions); }, setAllRenderFlags() {}, releaseAll() {} },
     animatePan: () => window.__harness?.toast?.("info", "Камера перелетает к ловушке."),
   };
 

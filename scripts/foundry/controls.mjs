@@ -1,7 +1,8 @@
 /* Левая панель Foundry: своя группа «Ловушки».
-   Группа не включает никакой слой: в Foundry 13–14 включённый слой сам переключает панель на «свою»
-   группу (слой регионов — на «Регионы»), и кнопки «Западни» пропадали бы, едва появившись. Поэтому
-   ведущий остаётся на том слое, где был (обычно токены), а группа — это кнопки модуля:
+   Своего слоя у группы нет: под ней всегда слой токенов — ведущий выделяет токены, а у ловушек на карте
+   видны их кнопки (в «Регионах» они спрятаны, чтобы не закрывать ручки области). Включённый слой в
+   Foundry 13–14 сам переключает панель на «свою» группу, поэтому, если ведущий пришёл, например, из
+   «Регионов», группа включает токены и сразу возвращает панель на «Ловушки». Кнопки группы:
    - череп (выбран сразу) — открыть окно «Западни»;
    - «Библиотека», «Мои ловушки», «Ловушки этой сцены» — окно сразу на нужной вкладке;
    - переключатель кнопок у ловушек на карте.
@@ -10,19 +11,34 @@
    На чужие панели (токены и другие) модуль кнопок не добавляет; быстро открыть окно — и клавишей. */
 
 import { TrapApp } from "./apps/trap-app.mjs";
-import { SETTINGS } from "./constants.mjs";
+import { MODULE_ID, SETTINGS } from "./constants.mjs";
 import { setSetting, setting } from "./settings.mjs";
 
 const ICON = "fa-solid fa-skull-crossbones";
 const GROUP = "sslTraps";
 
+/**
+ * Под «Ловушками» — слой токенов. Слой токенов переключает панель на «Токены», поэтому следом
+ * возвращаем «Ловушки» (их onChange придёт ещё раз — токены уже включены, второй раз ничего не делаем).
+ */
+function toTokensLayer() {
+  const tokens = canvas?.ready ? canvas.tokens : null;
+  if (!tokens || tokens.active) return;
+  try {
+    tokens.activate();
+    ui.controls.activate({ control: GROUP });
+  } catch (err) {
+    console.warn(`${MODULE_ID} | не удалось включить слой токенов под «Ловушками»`, err);
+  }
+}
+
 /** Инструменты группы; run(active, event) — что сделать по нажатию. */
 function groupTools() {
   const open = (tab) => () => TrapApp.open(tab);
   return [
-    // Выбранный инструмент группы: нажали на череп — открылось окно. Без события (панель
-    // восстанавливается после перезагрузки) окно само не открывается.
-    { name: "traps", title: "TRAPS.Controls.open", icon: ICON, run: (active, event) => active && event && TrapApp.open() },
+    // Выбранный инструмент группы: нажали на череп — открылось окно. Когда панель переключают не
+    // руками (после перезагрузки, при смене слоя под «Ловушками»), окно само не открывается.
+    { name: "traps", title: "TRAPS.Controls.open", icon: ICON, run: (active, event) => active && event?.isTrusted && TrapApp.open() },
     { name: "library", title: "TRAPS.Controls.library", icon: "fa-solid fa-book-skull", button: true, run: open("library") },
     { name: "mine", title: "TRAPS.Controls.mine", icon: "fa-solid fa-feather-pointed", button: true, run: open("mine") },
     { name: "scene", title: "TRAPS.Controls.scene", icon: "fa-solid fa-map-location-dot", button: true, run: open("scene") },
@@ -63,6 +79,7 @@ export function addSceneControls(controls) {
     order: after + 0.5,
     visible: true,
     activeTool: "traps",
+    onChange: (event, active) => active && toTokensLayer(),
     tools: Object.fromEntries(
       tools.map(({ run, ...tool }, i) => [
         tool.name,
