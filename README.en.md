@@ -14,6 +14,8 @@ The module knows nothing about your system — you decide how checks work in the
 It's the same Trap Library as the D&D 5e and PF2e versions: the same 18 traps, animations, sounds,
 triggers and map buttons.
 
+**[All modules by the author: Toxic's modules](https://toxicmodules.com/en.html)**
+
 ## Installation
 
 In Foundry: **Add-on Modules → Install Module**, paste the manifest URL at the bottom:
