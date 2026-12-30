@@ -214,7 +214,7 @@
   color: #f7e9c9;
 }
 
-[data-st-theme="heroic"] .st-seg input:checked + span {
+[data-st-theme="heroic"] :is(.st-seg input:checked + span, .st-fire-mode input:checked + .st-fire-tile) {
   border-color: var(--st-gold);
   background: linear-gradient(180deg, #2c2418, #1d1811);
   box-shadow: inset 0 0 0 2px #120f0b, inset 0 0 0 3px rgb(219 183 109 / 0.22);

@@ -208,6 +208,9 @@ export async function updatePlaced(region, behavior, trap) {
 /** Взвести / выключить. Взведённая заново больше не «обезврежена» и для игроков. */
 export const setArmed = (behavior, armed) => behavior.update(armed ? { disabled: false, "system.disarmed": false } : { disabled: true });
 
+/** Срабатывает от шагов (false) или только по кнопке ведущего (true). */
+export const setManual = (behavior, manual) => behavior.update({ "system.manual": manual });
+
 /** Показать игрокам / скрыть. Показанная считается замеченной. */
 export async function setRevealed(region, behavior, revealed) {
   await setVisible(region, revealed);

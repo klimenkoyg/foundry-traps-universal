@@ -871,6 +871,122 @@
   box-shadow: 0 0 6px color-mix(in srgb, var(--st-accent) 55%, transparent);
 }
 
+/* Как срабатывает: автоматически или вручную — первым делом под названием */
+.ssl-traps .st-fire {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ssl-traps .st-fire-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ssl-traps .st-fire-mode {
+  position: relative;
+  display: grid;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ssl-traps .st-fire-mode input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ssl-traps .st-fire-tile {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  min-height: 56px;
+  padding: 9px 13px;
+  border: 1px solid var(--st-line-soft);
+  border-radius: var(--st-r);
+  background: var(--st-surface);
+  color: var(--st-ink-2);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssl-traps .st-fire-tile i {
+  grid-row: 1 / 3;
+  color: var(--st-ink-3);
+  font-size: 18px;
+  text-align: center;
+}
+
+.ssl-traps .st-fire-tile b {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ssl-traps .st-fire-tile small {
+  color: var(--st-ink-3);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.ssl-traps .st-fire-mode:hover .st-fire-tile {
+  border-color: var(--st-line);
+  color: var(--st-ink);
+}
+
+.ssl-traps .st-fire-mode input:checked + .st-fire-tile {
+  border-color: var(--st-accent);
+  background: color-mix(in srgb, var(--st-accent) 14%, var(--st-surface));
+  color: var(--st-ink);
+}
+
+.ssl-traps .st-fire-mode input:checked + .st-fire-tile i {
+  color: var(--st-accent);
+}
+
+.ssl-traps .st-fire-mode input:checked + .st-fire-tile small {
+  color: var(--st-ink-2);
+}
+
+.ssl-traps .st-fire-mode input:focus-visible + .st-fire-tile {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 1px;
+}
+
+.ssl-traps .st-fire-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.ssl-traps .st-field.st-fire-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.ssl-traps .st-fire-note {
+  margin: 0;
+  color: var(--st-ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ssl-traps .st-ed-form[data-fire="manual"] :is([data-show="auto"], [data-show="own"], [data-show="triggers"]),
+.ssl-traps .st-ed-form:not([data-triggers="0"]) [data-show="own"],
+.ssl-traps .st-ed-form[data-triggers="0"] :is([data-show="triggers"], [data-show="idle-triggers"]),
+.ssl-traps .st-ed-form[data-fire="auto"] [data-show="idle-triggers"] {
+  display: none;
+}
+
 /* Устройство */
 .ssl-traps .st-device {
   display: grid;
@@ -1200,7 +1316,7 @@
     animation-duration: 1ms;
   }
 
-  .ssl-traps :is(.st-seg span, .st-check span::before, .st-ed-head .st-icon, .st-group summary::before) {
+  .ssl-traps :is(.st-seg span, .st-fire-tile, .st-check span::before, .st-ed-head .st-icon, .st-group summary::before) {
     transition-duration: 1ms;
   }
 }
@@ -1437,7 +1553,7 @@
 }
 
 @container (max-width: 420px) {
-  .ssl-traps .st-fields {
+  .ssl-traps :is(.st-fields, .st-fire-modes, .st-field.st-fire-row) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

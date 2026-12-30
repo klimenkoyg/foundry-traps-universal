@@ -96,9 +96,10 @@
             <span class="st-sev" data-severity="{{severity}}">{{severityLabel}}</span>
             <span class="st-badge {{#if armed}}is-armed{{else}}is-off{{/if}}">{{#if armed}}{{localize "TRAPS.App.armed"}}{{else}}{{localize "TRAPS.App.disarmed"}}{{/if}}</span>
             <button type="button" class="st-badge st-vis{{#if visible}} is-shown{{/if}}" data-action="toggleVisible" aria-pressed="{{#if visible}}true{{else}}false{{/if}}" data-tooltip="{{#if visible}}{{localize "TRAPS.App.hide"}}{{else}}{{localize "TRAPS.App.reveal"}}{{/if}}">{{#if visible}}<i class="fa-solid fa-eye" inert></i> {{localize "TRAPS.App.revealed"}}{{else}}<i class="fa-solid fa-eye-slash" inert></i> {{localize "TRAPS.App.hidden"}}{{/if}}</button>
+            <button type="button" class="st-badge st-vis{{#if manual}} is-shown{{/if}}" data-action="toggleManual" data-tooltip="{{modeHint}}"><i class="fa-solid {{#if manual}}fa-hand-pointer{{else}}fa-shoe-prints{{/if}}" inert></i> {{mode}}</button>
+            {{#if activators}}<span class="st-badge is-activation">{{activators}}</span>{{/if}}
             {{#if detected}}{{#unless visible}}<span class="st-badge is-detected"><i class="fa-solid fa-circle-exclamation" inert></i> {{#if noticed}}{{noticed}}{{else}}{{localize "TRAPS.App.detected"}}{{/if}}</span>{{/unless}}{{/if}}
             {{#if triggers}}<span class="st-badge">{{triggersLabel}}</span>{{/if}}
-            {{#if activation}}<span class="st-badge is-activation{{#if manual}} is-manual{{/if}}"><i class="fa-solid {{#if manual}}fa-hand-pointer{{else}}fa-shoe-prints{{/if}}" inert></i> {{activation}}</span>{{/if}}
           </div>
           <div class="st-row-stats">
             <span><i class="fa-solid fa-vector-square" inert></i> {{area}}</span>

@@ -11,6 +11,7 @@ import {
   sourceCustom,
   setArmed,
   setAllRevealed,
+  setManual,
   setRevealed,
   triggerNow,
 } from "../actions.mjs";
@@ -47,6 +48,7 @@ export class TrapApp extends HandlebarsApplicationMixin(ApplicationV2) {
       configure: TrapApp.#onConfigure,
       toggleArmed: TrapApp.#onToggleArmed,
       toggleVisible: TrapApp.#onToggleVisible,
+      toggleManual: TrapApp.#onToggleManual,
       revealAll: TrapApp.#onRevealAll,
       hideAll: TrapApp.#onHideAll,
       trigger: TrapApp.#onTrigger,
@@ -154,7 +156,9 @@ export class TrapApp extends HandlebarsApplicationMixin(ApplicationV2) {
         triggers: trap.triggers,
         triggersLabel: t("App.triggered", { n: trap.triggers }),
         manual: trap.manual,
-        activation: activationLabel(trap, activators),
+        mode: t(`Activation.${trap.manual ? "manual" : "auto"}`),
+        modeHint: t(`Fire.${trap.manual ? "toAuto" : "toManual"}`),
+        activators: activators && !trap.manual ? t("Activation.count", { n: activators }) : "",
         area: t("Stat.areaValue", { w: cells.width, h: cells.height }),
         stats: stats(trap),
       };
@@ -278,6 +282,11 @@ export class TrapApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onToggleVisible(event, target) {
     const found = this.#row(target);
     if (found) await setRevealed(found.region, found.behavior, !isRevealed(found.region));
+  }
+
+  static async #onToggleManual(event, target) {
+    const found = this.#row(target);
+    if (found) await setManual(found.behavior, !found.behavior.system.manual);
   }
 
   static async #onRevealAll() {

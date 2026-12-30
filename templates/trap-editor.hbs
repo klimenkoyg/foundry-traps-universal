@@ -1,4 +1,4 @@
-<div class="st-ed-form" data-mode="{{mode}}">
+<div class="st-ed-form" data-mode="{{mode}}" data-fire="{{#if fire.manual}}manual{{else}}auto{{/if}}" data-triggers="{{fire.triggers}}">
   <div class="st-scroll">
     <header class="st-ed-head">
       <span class="st-icon" data-severity="{{severity}}"><i class="{{icon}}" inert></i></span>
@@ -17,6 +17,32 @@
         </div>
       </div>
     </header>
+
+    <section class="st-fire" aria-labelledby="{{uid}}-fire">
+      <div class="st-ed-title"><h4 id="{{uid}}-fire">{{localize "TRAPS.Fire.title"}}</h4></div>
+      <div class="st-fire-modes" role="radiogroup" aria-labelledby="{{uid}}-fire">
+        {{#each fire.modes}}
+        <label class="st-fire-mode">
+          <input type="radio" name="manual" value="{{value}}" {{#if checked}}checked{{/if}}>
+          <span class="st-fire-tile"><i class="fa-solid {{icon}}" inert></i><b>{{label}}</b><small>{{hint}}</small></span>
+        </label>
+        {{/each}}
+      </div>
+      <div class="st-fire-rows">
+        {{#each fire.rows}}
+        <div class="st-field st-fire-row" {{#if show}}data-show="{{show}}"{{/if}}>
+          <span class="st-field-label" id="{{../uid}}-{{name}}">{{label}}{{#if device}} <i class="fa-solid fa-gear" data-tooltip="{{localize "TRAPS.Device.controlled"}}" aria-label="{{localize "TRAPS.Device.controlled"}}"></i>{{/if}}</span>
+          <div class="st-seg" role="radiogroup" aria-labelledby="{{../uid}}-{{name}}">
+            {{#each options}}
+            <label {{#if tooltip}}data-tooltip="{{tooltip}}"{{/if}}><input type="radio" name="{{../name}}" value="{{value}}" {{#if checked}}checked{{/if}}><span>{{label}}</span></label>
+            {{/each}}
+          </div>
+        </div>
+        {{/each}}
+        <p class="st-fire-note" data-show="triggers">{{localize "TRAPS.Editor.activatorHint"}}</p>
+        <p class="st-fire-note" data-show="idle-triggers">{{localize "TRAPS.Fire.idleTriggers"}}</p>
+      </div>
+    </section>
 
     {{#if device}}
     <section class="st-device" aria-labelledby="{{uid}}-device">

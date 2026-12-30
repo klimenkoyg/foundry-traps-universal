@@ -18,8 +18,8 @@ export function activationLabel(trap, count = null) {
   return n ? t("Activation.count", { n }) : "";
 }
 
-/** На кого действует: с триггером — на всех в области, иначе как настроено. */
-export const affectsLabel = (trap, hasActivator = (trap.activators ?? 0) > 0) => t(`Affects.${hasActivator ? "area" : trap.affects}`);
+/** На кого действует: с триггером и по кнопке ведущего — на всех в области, иначе как настроено. */
+export const affectsLabel = (trap, hasActivator = (trap.activators ?? 0) > 0) => t(`Affects.${trap.manual || hasActivator ? "area" : trap.affects}`);
 
 /** Строки характеристик: заметить, обезвредить, проверка, урон, состояние, выбраться. */
 export function stats(trap) {
